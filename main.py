@@ -2,8 +2,8 @@ import im2gray
 import numpy as np
 import matplotlib.pyplot as plt
 import matplotlib.patches as patches
-import lor
-
+from lor import LOR
+import random
 
 np.random.seed(42)
 class disease:
@@ -38,10 +38,12 @@ class disease:
     def simulate_emission(self,n_event):
         emitted = []
         for i in range(n_event):
-            xg = np.random.randint(self.center[0]-self.radius,self.center[0]+self.radius)
-            yg = np.random.randint(self.center[1]-self.radius,self.center[1]+self.radius)
-            dir = np.random.random(2)
-            emitted.append(lor(np.array([xg,yg]),dir))
+            theta = random.uniform(0, 2 * np.pi)
+            rho = self.radius * np.sqrt(random.uniform(0,1))
+            xg = self.center[0] + rho * np.cos(theta)
+            yg = self.center[1] + rho * np.sin(theta)
+            dir = [random.uniform(0,1),random.uniform(0,1)]
+            emitted.append(LOR(np.array([xg,yg]),dir))
         self.emitted = emitted
 
 

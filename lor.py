@@ -34,6 +34,14 @@ class LOR:
         """
         return self.point + t * self.direction
 
+    def bin_sinogram(self):
+        theta = np.arccos(np.dot(self.direction,np.array([1,0])))
+        n = np.ones(2)
+        n[0] = -self.direction[1]
+        n[1] = self.direction[0]
+        s = np.dot(n,self.point)
+        return (s,theta)
+
     def __repr__(self):
         return (
             f"LOR(point={self.point}, "
