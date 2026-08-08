@@ -47,3 +47,13 @@ class LOR:
             f"LOR(point={self.point}, "
             f"direction={self.direction})"
         )
+
+class sinogram:
+    def __init__(self):
+        self.s = []
+        self.phi = []
+
+    def accumulate(self,s,phi):
+        self.s.append(s)
+        self.phi.append(phi)
+        return self
