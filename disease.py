@@ -3,7 +3,7 @@ import matplotlib.patches as patches
 from matplotlib.widgets import Slider
 import numpy as np
 import random
-from data_structure import LOR, sinogram
+from data_structure import LOR, Sinogram
 
 class disease:
     def __init__(self,center=None,radius=None,img=None):
