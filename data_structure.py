@@ -1,5 +1,5 @@
 import numpy as np
-
+import matplotlib.pyplot as plt
 
 
 class Sinogram:
@@ -11,6 +11,15 @@ class Sinogram:
         self.s.append(s)
         self.phi.append(phi)
         return self
+    
+    def visualize(self):
+        plt.figure(figsize=(8, 6))
+        plt.scatter(self.s, self.phi, s=1)
+        plt.xlabel('Distance from origin')
+        plt.ylabel('Angle (radians)')
+        plt.title('Sinogram')
+        plt.grid()
+        plt.show()
 
 
 class LOR:
@@ -50,30 +59,6 @@ class LOR:
             t = np.asarray(t)
             return self.point + t[:, None] * self.direction
 
-    def grid_endpoints(self, grid_size):
-        """
-        Calcule les points d'intersection de la LOR avec les bords de la grille.
-
-        Parameters
-        ----------
-        grid_size : array-like, shape (2,)
-            Dimensions de la grille (largeur, hauteur).
-
-        Returns
-        -------
-        tuple
-            Une paire de points représentant les intersections avec les bords de la grille.
-        """
-        grid_size = np.asarray(grid_size, dtype=float)
-        t = np.arange(-256,256,1)
-        points = self.point_at(t)
-        xborder = (np.floor(points[:, 0]) == 0) | (np.floor(points[:, 0]) == grid_size[0])
-        yborder = (np.floor(points[:, 1]) == 0) | (np.floor(points[:, 1]) == grid_size[1])
-        out = xborder | yborder
-        if np.all(out):
-            return None  # La LOR ne traverse pas la grille
-        else:
-            return points[~out][0], points[~out][-1]  # Retourne les deux points d'intersection 
         
     def bin_sinogram(self):
         theta = np.arccos(np.dot(self.direction,np.array([1,0])))

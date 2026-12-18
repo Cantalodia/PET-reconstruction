@@ -12,12 +12,13 @@ np.random.seed(42)
 if __name__=="__main__":
     # im2gray()
     img = plt.imread("data/kenichi_gray.png")
-    sinogram = Sinogram()
+    
     tumor = disease()
     tumor.create_tumor(img)
     tumor.simulate_emission(1000)
     tumor.visualize_with_lor()
     input("Press Enter to continue...")
-
+    sinogram = tumor.generate_sinogram()
+    sinogram.visualize()
     
     

@@ -87,3 +87,11 @@ class disease:
             dir = [random.uniform(0,1),random.uniform(0,1)]
             emitted.append(LOR(np.array([xg,yg]),dir))
         self.emitted = emitted
+
+    def generate_sinogram(self):
+        sinogram = Sinogram()
+        for lor in self.emitted:
+            (s,phi) = lor.bin_sinogram()
+            sinogram.accumulate(s,phi)
+
+        return sinogram
